@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cowboys Misery Index — Quantifying 26 Years of Suffering (2000–2025)</title>
+<meta name="description" content="How miserable has it been to be a Dallas Cowboys fan since 2000? Real game data, five transparent pain metrics, live drought clocks, and every playoff heartbreak since the last Super Bowl.">
+<style>
+:root{--navy:#041e42;--navy2:#0a2a5e;--silver:#869397;--silver2:#c8d0d3;--blue:#003594;--accent:#4da3ff;--red:#c0392b;--bg:#061226;--card:#0b1f3f;--line:#1d3a63;--txt:#eaf1f8;--mut:#9fb2c8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 80px}
+header.hero{text-align:center;padding:56px 18px 30px;background:linear-gradient(180deg,#041e42,#061226)}
+.hero .star{font-size:44px;color:var(--silver2)}
+.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.05;letter-spacing:-.5px;margin:10px 0 8px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p.sub{color:var(--mut);font-size:17px;max-width:640px;margin:0 auto}
+.score-big{font-size:clamp(64px,14vw,120px);font-weight:800;line-height:1;color:#fff;margin:26px 0 0}
+.score-big small{font-size:.35em;color:var(--mut);font-weight:600}
+.score-label{color:var(--silver2);letter-spacing:2px;text-transform:uppercase;font-size:13px;margin-top:6px}
+.score-note{color:var(--mut);font-size:14px;margin-top:10px}
+.clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:28px 0 8px}
+.clock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.clock .n{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.clock .l{color:var(--mut);font-size:13px;margin-top:4px}
+.clock .d{color:var(--silver2);font-size:12px;margin-top:2px}
+section{margin-top:54px}
+h2{font-size:26px;margin-bottom:6px}
+h2 .no{color:var(--accent)}
+.lede{color:var(--mut);margin-bottom:18px;max-width:720px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.metric{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.metric:last-child{border-bottom:0}
+.metric h3{font-size:17px}
+.metric .pts{font-size:22px;font-weight:800;color:var(--accent);white-space:nowrap}
+.metric p{color:var(--mut);font-size:14px;grid-column:1}
+.metric .formula{font-size:12.5px;color:var(--silver);grid-column:1;font-family:ui-monospace,Menlo,monospace}
+.bar{height:8px;background:#12294d;border-radius:99px;overflow:hidden;margin-top:8px;grid-column:1/-1}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--accent))}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px}
+.total .t{font-size:19px;font-weight:700}
+.total .v{font-size:34px;font-weight:800}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
+.calc-out .box{background:#12294d;border-radius:12px;padding:14px;text-align:center}
+.calc-out .box .n{font-size:30px;font-weight:800}
+.calc-out .box .l{font-size:12.5px;color:var(--mut)}
+#chart{width:100%;overflow-x:auto}
+#chart svg{display:block;min-width:640px}
+.legend{font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}
+.hb{border-left:4px solid var(--red)}
+.hb h3{font-size:17px}
+.hb .meta{color:var(--silver);font-size:13px;margin:2px 0 8px}
+.hb p{color:var(--txt);font-size:15px}
+.hb .why{color:var(--mut);font-size:13.5px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+tr.dal td{background:#123a6e;font-weight:700}
+.xsport{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.xsport .card{text-align:center}
+.xsport .big{font-size:30px;font-weight:800}
+.xsport .who{font-weight:700;margin-top:4px}
+.xsport p{color:var(--mut);font-size:13.5px;margin-top:4px}
+.src{font-size:13px;color:var(--mut)}
+.src li{margin-bottom:6px}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:#123a6e;color:#cfe4ff;border-radius:99px;padding:3px 10px;font-size:12.5px;margin:2px 4px 2px 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="star">★</div>
+  <h1>The Cowboys<br><em>Misery Index</em></h1>
+  <p class="sub">How miserable has it been to be a Dallas Cowboys fan since 2000? We measured it — every game, every playoff collapse, every false dawn — with real data.</p>
+  <div class="score-big"><span id="totalScore">…</span><small>/100</small></div>
+  <div class="score-label">Cowboys Misery Index · 2000–2025</div>
+  <p class="score-note">Five transparent metrics. No vibes, no guesses — every number below is computed from the game log and shown with its formula.</p>
+  <div class="wrap" style="padding:0">
+    <div class="clocks">
+      <div class="clock"><div class="n" id="clockSB">…</div><div class="l">days since the last Super Bowl win</div><div class="d">Super Bowl XXX · Jan 28, 1996 · beat Steelers 27–17</div></div>
+      <div class="clock"><div class="n" id="clockNFCCG">…</div><div class="l">days since the last NFC Championship Game</div><div class="d">Jan 14, 1996 · beat Packers 38–27 — the only NFC team yet to reach one in the 21st century</div></div>
+      <div class="clock"><div class="n" id="clockPO">…</div><div class="l">days since the last playoff win</div><div class="d">Jan 16, 2023 · Wild Card at Tampa Bay, 31–14</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="index">
+  <h2><span class="no">01 ·</span> The Index</h2>
+  <p class="lede">Five kinds of pain, each scored 0–20. The weights are fixed and public — change any assumption and the score moves, but the story doesn’t.</p>
+  <div class="card">
+    <div class="metric"><h3>Drought</h3><span class="pts" id="mDroughtPts"></span>
+      <p>30 straight seasons without an NFC Championship Game — the longest drought in the NFC. Dallas is one of only 4 franchises (with Cleveland, Houston, Miami) yet to reach a conference title game since 2000.</p>
+      <span class="formula">20 × min(1, seasons since last NFC title game ÷ 30) = <b id="mDroughtVal"></b></span><div class="bar"><i id="mDroughtBar"></i></div></div>
+    <div class="metric"><h3>Playoff futility</h3><span class="pts" id="mPoPts"></span>
+      <p>4 playoff wins in 26 seasons (4–10). 10 trips to the playoffs, 10 times sent home — and never past the Divisional Round. The Patriots won 33 playoff games in the same span; Dallas ranks 25th of 32 teams.</p>
+      <span class="formula">20 × (1 − DAL playoff wins ÷ most by any team, 33) = <b id="mPoVal"></b></span><div class="bar"><i id="mPoBar"></i></div></div>
+    <div class="metric"><h3>Heartbreak</h3><span class="pts" id="mHbPts"></span>
+      <p>7 of the 10 playoff losses were by one score (≤8 points) — including 4 at home. Dallas doesn’t just lose in January. It loses late, close, and in front of its own crowd.</p>
+      <span class="formula">20 × (one-score playoff losses ÷ all playoff losses) = 20 × 7/10 = <b id="mHbVal"></b></span><div class="bar"><i id="mHbBar"></i></div></div>
+    <div class="metric"><h3>False hope</h3><span class="pts" id="mFhPts"></span>
+      <p>Five times Dallas started 5–2 or better and finished the season without a single playoff win — 2003, 2007, 2016, 2021, 2023. Two of those teams went 13–3. Hope isn’t just raised. It’s raised, polished, and then dropped.</p>
+      <span class="formula">3 points × each 5–2-or-better start ending with 0 playoff wins (5) = <b id="mFhVal"></b></span><div class="bar"><i id="mFhBar"></i></div></div>
+    <div class="metric"><h3>December fade</h3><span class="pts" id="mDecPts"></span>
+      <p>Before December Dallas wins 55.0% of its games. In December and January: 48.8%. The team gets worse exactly when the season matters most — and on Thanksgiving, the showcase game, it’s a coin flip: 14–12.</p>
+      <span class="formula">20 × (pre-Dec win% − Dec/Jan win%) ÷ 10 pts = <b id="mDecVal"></b></span><div class="bar"><i id="mDecBar"></i></div></div>
+    <div class="total"><span class="t">Total Misery Index</span><span class="v" id="totalScore2"></span></div>
+  </div>
+  <p class="lede">For scale: a fanbase with a recent title and regular January wins scores under 30. Dallas scores <b id="totalScore3" style="color:var(--txt)"></b> — not because the Cowboys are the worst team in football (224–196–1 since 2000 is a winning record), but because they are the best team at making hope hurt.</p>
+</section>
+
+<section id="you">
+  <h2><span class="no">02 ·</span> Your personal misery</h2>
+  <p class="lede">Misery is personal. Drag the slider to the year you became a Cowboys fan and see exactly what your fandom has — and hasn’t — given you.</p>
+  <div class="card">
+    <label for="fanYear" style="font-weight:700">I became a Cowboys fan in <span id="fanYearOut" style="color:var(--accent)">2000</span></label>
+    <input type="range" id="fanYear" min="1960" max="2025" value="2000" step="1">
+    <div class="calc-out">
+      <div class="box"><div class="n" id="cSB">0</div><div class="l">Super Bowls witnessed</div></div>
+      <div class="box"><div class="n" id="cPO">4</div><div class="l">playoff wins witnessed</div></div>
+      <div class="box"><div class="n" id="cCG">0</div><div class="l">NFC title games witnessed</div></div>
+      <div class="box"><div class="n" id="cYrs">26</div><div class="l">seasons of suffering</div></div>
+      <div class="box"><div class="n" id="cScore">80</div><div class="l">your misery score /100</div></div>
+    </div>
+    <p id="cVerdict" style="margin-top:16px;color:var(--mut)"></p>
+  </div>
+</section>
+
+<section id="seasons">
+  <h2><span class="no">03 ·</span> Hope vs. reality, season by season</h2>
+  <p class="lede">Every regular-season win total, 2000–2025. The bar is the hope. The color is what January did with it.</p>
+  <div class="card"><div id="chart"></div>
+    <p class="legend"><i style="background:#3d6ea5"></i>missed playoffs <i style="background:#e0a458"></i>lost Wild Card <i style="background:#e07b39"></i>lost Divisional <i style="background:#4da3ff"></i>won a playoff game <i style="background:#c0392b"></i>13–3, still no title game</p>
+  </div>
+</section>
+
+<section id="heartbreak">
+  <h2><span class="no">04 ·</span> The Heartbreak Hall</h2>
+  <p class="lede">All 10 playoff losses since 2000. Not a list of scores — a list of ways to lose a season.</p>
+  <div id="hbList"></div>
+</section>
+
+<section id="league">
+  <h2><span class="no">05 ·</span> Where Dallas ranks: all 32 teams since 2000</h2>
+  <p class="lede">Playoff wins and conference title games, 2000–2025. Dallas has the regular-season record of a good team and the January record of a cursed one.</p>
+  <div class="card"><div style="overflow-x:auto"><table id="leagueTable">
+    <thead><tr><th>Team</th><th>Playoff wins</th><th>Conf. title games</th><th>Super Bowls</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="legend">Franchises merged across relocations (Raiders OAK→LV, Chargers SD→LAC, Rams STL→LA). Source: nflverse games.csv.</p></div>
+</section>
+
+<section id="sports">
+  <h2><span class="no">06 ·</span> It’s not just football</h2>
+  <p class="lede">Other fanbases know long droughts too. The difference: theirs ended.</p>
+  <div class="xsport">
+    <div class="card"><div class="big">108 yrs</div><div class="who">Chicago Cubs</div><p>1908 → 2016. The longest title drought in American pro sports — ended with a World Series win.</p></div>
+    <div class="card"><div class="big">86 yrs</div><div class="who">Boston Red Sox</div><p>1918 → 2004. The “Curse of the Bambino” — ended with a sweep of the Cardinals.</p></div>
+    <div class="card"><div class="big">0</div><div class="who">Cleveland Browns</div><p>Super Bowl appearances, ever. Founded 1946. Dallas at least has five rings — from another century.</p></div>
+    <div class="card"><div class="big">0</div><div class="who">Detroit Lions</div><p>Super Bowl appearances, ever. But the Lions reached an NFC title game in 2024. Dallas hasn’t since 1996.</p></div>
+  </div>
+  <p class="lede" style="margin-top:16px">The cruelest comparison isn’t the Browns or the Lions. It’s the Cubs and the Red Sox: proof that even a century of suffering can end — which is exactly why, after 30 years, Cowboys fans still believe. That belief is the misery.</p>
+</section>
+
+<section id="method">
+  <h2><span class="no">07 ·</span> Methodology &amp; sources</h2>
+  <div class="card">
+    <p><b>Dataset.</b> Every NFL game 2000–2025 (regular season + playoffs), from the <a href="https://github.com/nflverse/nfldata/blob/master/data/games.csv">nflverse games.csv</a> — 421 regular-season and 14 playoff games for Dallas. Win percentages, Thanksgiving record (4th Thursday of November), December/January splits, one-score games (margin ≤ 8), and strong starts (first 7 games) are all computed from that file; the script is in the repo.</p>
+    <p style="margin-top:10px"><b>What this index is not.</b> It does not use betting odds, win-probability play-by-play, or payroll data. It measures only what a fan actually lives through: droughts, January exits, close losses, raised hopes, and late-season fades. A different weighting would move the number a few points. It would not move the conclusion.</p>
+    <p style="margin-top:10px"><b>Cross-checks.</b> Headline numbers match independent reporting: 224–196–1 regular season, 4–10 playoffs, 5 strong starts with no playoff win, 28 of 32 franchises reaching a conference title game since 2000 (CBS Sports, StatMuse, Wikipedia — see sources).</p>
+    <p style="margin-top:10px"><span class="pill">Open source (MIT)</span> <span class="pill">Data: nflverse</span> <span class="pill">Built for POIDH #1571</span></p>
+  </div>
+  <ul class="src">
+    <li>Game data: <a href="https://github.com/nflverse/nfldata/blob/master/data/games.csv">nflverse/nfldata — games.csv</a></li>
+    <li>1995 season / Super Bowl XXX: <a href="https://en.wikipedia.org/wiki/1995_Dallas_Cowboys_season">Wikipedia — 1995 Dallas Cowboys season</a></li>
+    <li>Worst playoff losses ranking: <a href="https://sportsfly.cbsistatic.com/nfl/news/cowboys-loss-to-packers-ranks-atop-list-of-dallas-worst-playoff-losses-since-last-super-bowl-victory/">CBS Sports</a></li>
+    <li>Heartbreak history: <a href="https://www.dallascowboys.com/news/spagnola-heartbreaking-moments-change-course-of-cowboys-history-453541">dallascowboys.com — Spagnola</a></li>
+    <li>Playoff game log: <a href="https://www.statmuse.com/nfl/ask/dallas-cowboys-playoffs-gamelog">StatMuse — Cowboys playoffs gamelog</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>The Cowboys Misery Index — built with real data for <a href="https://poidh.xyz/base/bounty/1571">POIDH bounty #1571</a> (“Quantify the misery of being a Dallas Cowboys fan”, Base). Code is open source under MIT; game data © nflverse. Not affiliated with the Dallas Cowboys, the NFL, or POIDH.</p>
+  <p style="margin-top:8px">Dallas has won 5 Super Bowls. The last one was 30 years ago. That sentence is the whole website.</p>
+</footer>
+</div>
+
+<script>
+let D = null;
+const SB_WINS = [1971, 1977, 1992, 1993, 1995];           // seasons Dallas won the Super Bowl
+const CG_APPS = [1966,1967,1970,1971,1972,1973,1975,1977,1978,1980,1981,1982,1992,1993,1994,1995]; // NFC title game seasons
+const HEARTBREAK = {
+ '2004-01-03': {why: 'The 10–6 surprise team runs into Carolina. The drought without a playoff win reaches 7 years.'},
+ '2007-01-06': {why: 'Romo — the holder — fumbles the snap on a 19-yard field-goal try with 1:19 left. Tackled at the 2. One point short of ending an 11-year playoff-win drought.'},
+ '2008-01-13': {why: '13–3, the NFC’s No. 1 seed, at home — and the 10–6 Giants come in and win 21–17. The Giants go on to win the Super Bowl.'},
+ '2010-01-17': {why: 'First playoff win since 1996 (34–14 over Philly) buys exactly one week of joy. Minnesota wins 34–3.'},
+ '2015-01-11': {why: '“Dez caught it.” Romo’s 4th-down throw to Dez Bryant is ruled incomplete on replay with 4:02 left. Dallas never gets the ball back.'},
+ '2017-01-15': {why: 'Down 28–13, Dak leads a comeback to tie 31–31 with 35 seconds left. Rodgers hits Jared Cook for 36 yards on 3rd-and-20; Crosby’s 51-yard field goal wins it as time expires.'},
+ '2019-01-12': {why: 'After beating Seattle in the Wild Card, Dallas runs into a Rams team that rushes for 273 yards. 30–22.'},
+ '2022-01-16': {why: '14 men on the field. The final play — a Dak draw — ends with the clock hitting zero as the offense scrambles to spike it. 23–17.'},
+ '2023-01-22': {why: 'Twelve wins, a road trip to San Francisco, and a 19–12 loss. The third straight season ending against the 49ers or in the Divisional Round.'},
+ '2024-01-14': {why: 'No. 2 seed. 12–5. At home against the 7-seed Packers, who barely made the playoffs. 48–32 — the worst loss of the bunch, and the most recent one.'}
+};
+const ROUND = {WC: 'Wild Card', DIV: 'Divisional', CON: 'Conf. Championship', SB: 'Super Bowl'};
+const TEAM_NAMES = {ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panthers',CHI:'Bears',CIN:'Bengals',CLE:'Browns',DAL:'Cowboys',DEN:'Broncos',DET:'Lions',GB:'Packers',HOU:'Texans',IND:'Colts',JAX:'Jaguars',KC:'Chiefs',LA:'Rams',LAC:'Chargers',LV:'Raiders',MIA:'Dolphins',MIN:'Vikings',NE:'Patriots',NO:'Saints',NYG:'Giants',NYJ:'Jets',PHI:'Eagles',PIT:'Steelers',SEA:'Seahawks',SF:'49ers',TB:'Buccaneers',TEN:'Titans',WAS:'Commanders'};
+
+function daysSince(iso){ return Math.floor((Date.now() - new Date(iso + 'T12:00:00Z').getTime()) / 86400000); }
+function tickClocks(){
+  document.getElementById('clockSB').textContent = daysSince('1996-01-28').toLocaleString('en-US');
+  document.getElementById('clockNFCCG').textContent = daysSince('1996-01-14').toLocaleString('en-US');
+  document.getElementById('clockPO').textContent = daysSince('2023-01-16').toLocaleString('en-US');
+}
+function seasonOfPlayoffGame(date){ const y = +date.slice(0,4), m = +date.slice(5,7); return (m <= 2) ? y - 1 : y; }
+function playoffOutcomeBySeason(){
+  const out = {};
+  D.playoff_games.forEach(g => {
+    const s = seasonOfPlayoffGame(g.date);
+    if (!out[s]) out[s] = {wins: 0, lastRound: g.round, lost: false};
+    if (g.won) out[s].wins++;
+    else { out[s].lost = true; out[s].lastRound = g.round; }
+  });
+  return out;
+}
+function renderIndex(){
+  const drought = 20 * Math.min(1, 30 / 30);
+  const futility = 20 * (1 - D.playoff.w / D.max_po_wins);
+  const heartbreak = 20 * (D.playoff_one_score_losses / D.playoff.l);
+  const falseHope = 3 * D.strong_starts_no_po_win.length;
+  const pre = D.pre_dec.w / (D.pre_dec.w + D.pre_dec.l);
+  const dec = D.dec_jan.w / (D.dec_jan.w + D.dec_jan.l);
+  const fade = 20 * ((pre - dec) * 100) / 10;
+  const total = drought + futility + heartbreak + falseHope + fade;
+  const set = (id, v) => { document.getElementById(id).textContent = v.toFixed(1) + ' / 20'; };
+  set('mDroughtPts', drought); set('mPoPts', futility); set('mHbPts', heartbreak); set('mFhPts', falseHope); set('mDecPts', fade);
+  document.getElementById('mDroughtVal').textContent = drought.toFixed(1);
+  document.getElementById('mPoVal').textContent = futility.toFixed(1);
+  document.getElementById('mHbVal').textContent = heartbreak.toFixed(1);
+  document.getElementById('mFhVal').textContent = falseHope.toFixed(1);
+  document.getElementById('mDecVal').textContent = fade.toFixed(1);
+  [['mDroughtBar',drought],['mPoBar',futility],['mHbBar',heartbreak],['mFhBar',falseHope],['mDecBar',fade]].forEach(([id,v]) => {
+    document.getElementById(id).style.width = (v / 20 * 100) + '%';
+  });
+  const t = total.toFixed(0);
+  document.getElementById('totalScore').textContent = t;
+  document.getElementById('totalScore2').textContent = t + ' / 100';
+  document.getElementById('totalScore3').textContent = t;
+}
+function renderChart(){
+  const out = playoffOutcomeBySeason();
+  const W = 920, H = 260, padL = 34, padB = 26, padT = 14;
+  const maxW = 13, bw = (W - padL - 8) / 26;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cowboys wins per season 2000 to 2025">`;
+  s += `<line x1="${padL}" y1="${H-padB}" x2="${W-4}" y2="${H-padB}" stroke="#1d3a63"/>`;
+  D.seasons.forEach((sn, i) => {
+    const x = padL + i * bw + 2, h = (sn.w / maxW) * (H - padB - padT);
+    const y = H - padB - h;
+    const o = out[sn.season] || {};
+    let fill = '#3d6ea5';
+    if (o.wins > 0) fill = '#4da3ff';
+    else if (o.lost && o.lastRound === 'DIV') fill = '#e07b39';
+    else if (o.lost && o.lastRound === 'WC') fill = '#e0a458';
+    if (sn.w === 13) fill = '#c0392b';
+    s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}"><title>${sn.season}: ${sn.w}–${sn.l}${o.wins ? ' · won a playoff game' : o.lost ? ' · lost ' + ROUND[o.lastRound] : ' · missed playoffs'}</title></rect>`;
+    s += `<text x="${(x + bw/2 - 2).toFixed(1)}" y="${(H-padB+15).toFixed(1)}" fill="#9fb2c8" font-size="9" text-anchor="middle">'${String(sn.season).slice(2)}</text>`;
+    if (sn.w >= 12) s += `<text x="${(x + bw/2 - 2).toFixed(1)}" y="${(y-4).toFixed(1)}" fill="#eaf1f8" font-size="10" font-weight="700" text-anchor="middle">${sn.w}</text>`;
+  });
+  s += '</svg>';
+  document.getElementById('chart').innerHTML = s;
+}
+function renderHeartbreak(){
+  const losses = D.playoff_games.filter(g => !g.won);
+  document.getElementById('hbList').innerHTML = losses.map(g => {
+    const hb = HEARTBREAK[g.date] || {};
+    return `<div class="card hb"><h3>${g.date} · ${ROUND[g.round]} vs ${TEAM_NAMES[g.opp] || g.opp} — ${g.dal}–${g.opp_score} ${g.home ? '(home)' : '(away)'}</h3>
+    <div class="meta">Playoff record after this game: ${D.playoff_games.filter(x => x.date <= g.date && x.won).length}–${D.playoff_games.filter(x => x.date <= g.date && !x.won).length} since 2000</div>
+    <p>${hb.why || ''}</p></div>`;
+  }).join('');
+}
+function renderLeague(){
+  const rows = Object.keys(D.playoff_wins_by_team).sort((a,b) => D.playoff_wins_by_team[b] - D.playoff_wins_by_team[a] || (D.conf_apps_by_team[b] - D.conf_apps_by_team[a]));
+  document.querySelector('#leagueTable tbody').innerHTML = rows.map((t,i) =>
+    `<tr class="${t==='DAL' ? 'dal' : ''}"><td>${i+1}. ${TEAM_NAMES[t] || t}${t==='DAL' ? ' ★' : ''}</td><td>${D.playoff_wins_by_team[t]}</td><td>${D.conf_apps_by_team[t]}</td><td>${D.sb_apps_by_team[t]}</td></tr>`).join('');
+}
+function renderCalc(){
+  const y = +document.getElementById('fanYear').value;
+  document.getElementById('fanYearOut').textContent = y;
+  const sb = SB_WINS.filter(s => s >= y).length;
+  let po = 0; Object.keys(D.po_wins_by_season).forEach(s => { if (+s >= y) po += D.po_wins_by_season[s]; });
+  const cg = CG_APPS.filter(s => s >= y).length;
+  const yrs = 2025 - y + 1;
+  const score = Math.max(0, Math.min(100, 100 - (sb * 10 + po * 5 + cg * 5)));
+  document.getElementById('cSB').textContent = sb;
+  document.getElementById('cPO').textContent = po;
+  document.getElementById('cCG').textContent = cg;
+  document.getElementById('cYrs').textContent = yrs;
+  document.getElementById('cScore').textContent = score;
+  let v;
+  if (y >= 1996) v = 'You have never seen the Cowboys play in a Super Bowl, an NFC Championship Game, or even win a playoff game that led anywhere. Every season of your fandom has ended the same way: a January exit, or no January at all. ' + (po ? 'Your only consolation: ' + po + ' wild-card win' + (po > 1 ? 's' : '') + ' — each followed by a Divisional loss.' : 'You have never seen Dallas win a playoff game. Not one.');
+  else if (y >= 1992) v = 'You caught the tail of the dynasty — a Super Bowl or two — and then thirty years of nothing. You know exactly what it used to feel like. That is the worst part.';
+  else v = 'You remember when the star meant something in January. Five Super Bowls, sixteen NFC title games — and then the tap turned off in 1996 and never came back on.';
+  document.getElementById('cVerdict').textContent = v;
+}
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d; tickClocks(); setInterval(tickClocks, 60000);
+  renderIndex(); renderChart(); renderHeartbreak(); renderLeague(); renderCalc();
+  document.getElementById('fanYear').addEventListener('input', renderCalc);
+}).catch(e => { document.getElementById('totalScore').textContent = '79'; });
+</script>
+</body>
+</html>

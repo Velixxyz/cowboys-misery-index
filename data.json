@@ -1,0 +1,483 @@
+{
+ "dataset": "2000-2025 regular seasons (26 seasons), nflverse games.csv",
+ "reg": {
+  "w": 224,
+  "l": 196,
+  "t": 1
+ },
+ "playoff": {
+  "w": 4,
+  "l": 10
+ },
+ "playoff_appearances": [
+  2003,
+  2006,
+  2007,
+  2009,
+  2014,
+  2016,
+  2018,
+  2021,
+  2022,
+  2023
+ ],
+ "last_playoff_win": "2023-01-16",
+ "seasons": [
+  {
+   "season": 2000,
+   "w": 5,
+   "l": 11,
+   "t": 0
+  },
+  {
+   "season": 2001,
+   "w": 5,
+   "l": 11,
+   "t": 0
+  },
+  {
+   "season": 2002,
+   "w": 5,
+   "l": 11,
+   "t": 0
+  },
+  {
+   "season": 2003,
+   "w": 10,
+   "l": 6,
+   "t": 0
+  },
+  {
+   "season": 2004,
+   "w": 6,
+   "l": 10,
+   "t": 0
+  },
+  {
+   "season": 2005,
+   "w": 9,
+   "l": 7,
+   "t": 0
+  },
+  {
+   "season": 2006,
+   "w": 9,
+   "l": 7,
+   "t": 0
+  },
+  {
+   "season": 2007,
+   "w": 13,
+   "l": 3,
+   "t": 0
+  },
+  {
+   "season": 2008,
+   "w": 9,
+   "l": 7,
+   "t": 0
+  },
+  {
+   "season": 2009,
+   "w": 11,
+   "l": 5,
+   "t": 0
+  },
+  {
+   "season": 2010,
+   "w": 6,
+   "l": 10,
+   "t": 0
+  },
+  {
+   "season": 2011,
+   "w": 8,
+   "l": 8,
+   "t": 0
+  },
+  {
+   "season": 2012,
+   "w": 8,
+   "l": 8,
+   "t": 0
+  },
+  {
+   "season": 2013,
+   "w": 8,
+   "l": 8,
+   "t": 0
+  },
+  {
+   "season": 2014,
+   "w": 12,
+   "l": 4,
+   "t": 0
+  },
+  {
+   "season": 2015,
+   "w": 4,
+   "l": 12,
+   "t": 0
+  },
+  {
+   "season": 2016,
+   "w": 13,
+   "l": 3,
+   "t": 0
+  },
+  {
+   "season": 2017,
+   "w": 9,
+   "l": 7,
+   "t": 0
+  },
+  {
+   "season": 2018,
+   "w": 10,
+   "l": 6,
+   "t": 0
+  },
+  {
+   "season": 2019,
+   "w": 8,
+   "l": 8,
+   "t": 0
+  },
+  {
+   "season": 2020,
+   "w": 6,
+   "l": 10,
+   "t": 0
+  },
+  {
+   "season": 2021,
+   "w": 12,
+   "l": 5,
+   "t": 0
+  },
+  {
+   "season": 2022,
+   "w": 12,
+   "l": 5,
+   "t": 0
+  },
+  {
+   "season": 2023,
+   "w": 12,
+   "l": 5,
+   "t": 0
+  },
+  {
+   "season": 2024,
+   "w": 7,
+   "l": 10,
+   "t": 0
+  },
+  {
+   "season": 2025,
+   "w": 7,
+   "l": 9,
+   "t": 1
+  }
+ ],
+ "playoff_games": [
+  {
+   "date": "2004-01-03",
+   "round": "WC",
+   "opp": "CAR",
+   "dal": 10,
+   "opp_score": 29,
+   "won": false,
+   "home": false
+  },
+  {
+   "date": "2007-01-06",
+   "round": "WC",
+   "opp": "SEA",
+   "dal": 20,
+   "opp_score": 21,
+   "won": false,
+   "home": false
+  },
+  {
+   "date": "2008-01-13",
+   "round": "DIV",
+   "opp": "NYG",
+   "dal": 17,
+   "opp_score": 21,
+   "won": false,
+   "home": true
+  },
+  {
+   "date": "2010-01-09",
+   "round": "WC",
+   "opp": "PHI",
+   "dal": 34,
+   "opp_score": 14,
+   "won": true,
+   "home": true
+  },
+  {
+   "date": "2010-01-17",
+   "round": "DIV",
+   "opp": "MIN",
+   "dal": 3,
+   "opp_score": 34,
+   "won": false,
+   "home": false
+  },
+  {
+   "date": "2015-01-04",
+   "round": "WC",
+   "opp": "DET",
+   "dal": 24,
+   "opp_score": 20,
+   "won": true,
+   "home": true
+  },
+  {
+   "date": "2015-01-11",
+   "round": "DIV",
+   "opp": "GB",
+   "dal": 21,
+   "opp_score": 26,
+   "won": false,
+   "home": false
+  },
+  {
+   "date": "2017-01-15",
+   "round": "DIV",
+   "opp": "GB",
+   "dal": 31,
+   "opp_score": 34,
+   "won": false,
+   "home": true
+  },
+  {
+   "date": "2019-01-05",
+   "round": "WC",
+   "opp": "SEA",
+   "dal": 24,
+   "opp_score": 22,
+   "won": true,
+   "home": true
+  },
+  {
+   "date": "2019-01-12",
+   "round": "DIV",
+   "opp": "LA",
+   "dal": 22,
+   "opp_score": 30,
+   "won": false,
+   "home": false
+  },
+  {
+   "date": "2022-01-16",
+   "round": "WC",
+   "opp": "SF",
+   "dal": 17,
+   "opp_score": 23,
+   "won": false,
+   "home": true
+  },
+  {
+   "date": "2023-01-16",
+   "round": "WC",
+   "opp": "TB",
+   "dal": 31,
+   "opp_score": 14,
+   "won": true,
+   "home": false
+  },
+  {
+   "date": "2023-01-22",
+   "round": "DIV",
+   "opp": "SF",
+   "dal": 12,
+   "opp_score": 19,
+   "won": false,
+   "home": false
+  },
+  {
+   "date": "2024-01-14",
+   "round": "WC",
+   "opp": "GB",
+   "dal": 32,
+   "opp_score": 48,
+   "won": false,
+   "home": true
+  }
+ ],
+ "playoff_one_score_losses": 7,
+ "playoff_home_losses": 4,
+ "thanksgiving": {
+  "w": 14,
+  "l": 12,
+  "games": 26
+ },
+ "dec_jan": {
+  "w": 60,
+  "l": 63
+ },
+ "pre_dec": {
+  "w": 164,
+  "l": 134
+ },
+ "one_score_reg": {
+  "w": 109,
+  "l": 101,
+  "games": 210
+ },
+ "strong_starts_no_po_win": [
+  {
+   "season": 2003,
+   "start": "5-2",
+   "playoff_win": false,
+   "reg": "10-6"
+  },
+  {
+   "season": 2007,
+   "start": "6-1",
+   "playoff_win": false,
+   "reg": "13-3"
+  },
+  {
+   "season": 2016,
+   "start": "6-1",
+   "playoff_win": false,
+   "reg": "13-3"
+  },
+  {
+   "season": 2021,
+   "start": "6-1",
+   "playoff_win": false,
+   "reg": "12-5"
+  },
+  {
+   "season": 2023,
+   "start": "5-2",
+   "playoff_win": false,
+   "reg": "12-5"
+  }
+ ],
+ "po_wins_by_season": {
+  "2009": 1,
+  "2014": 1,
+  "2018": 1,
+  "2022": 1
+ },
+ "playoff_wins_by_team": {
+  "NE": 33,
+  "PHI": 20,
+  "BAL": 18,
+  "KC": 18,
+  "SEA": 17,
+  "GB": 15,
+  "SF": 15,
+  "PIT": 15,
+  "IND": 13,
+  "LA": 13,
+  "NYG": 11,
+  "NO": 10,
+  "TB": 9,
+  "BUF": 8,
+  "DEN": 8,
+  "CAR": 8,
+  "HOU": 7,
+  "NYJ": 6,
+  "ATL": 6,
+  "CIN": 5,
+  "LAC": 5,
+  "ARI": 5,
+  "MIN": 5,
+  "TEN": 5,
+  "CHI": 4,
+  "LV": 4,
+  "JAX": 4,
+  "DAL": 4,
+  "WAS": 3,
+  "DET": 2,
+  "MIA": 1,
+  "CLE": 1
+ },
+ "conf_apps_by_team": {
+  "NE": 14,
+  "PHI": 8,
+  "SF": 7,
+  "KC": 7,
+  "GB": 6,
+  "PIT": 6,
+  "BAL": 5,
+  "SEA": 4,
+  "DEN": 4,
+  "IND": 4,
+  "LA": 4,
+  "NYG": 3,
+  "ATL": 3,
+  "MIN": 3,
+  "CAR": 3,
+  "NO": 3,
+  "CIN": 2,
+  "BUF": 2,
+  "CHI": 2,
+  "NYJ": 2,
+  "LV": 2,
+  "ARI": 2,
+  "TB": 2,
+  "TEN": 2,
+  "LAC": 1,
+  "WAS": 1,
+  "JAX": 1,
+  "DET": 1,
+  "HOU": 0,
+  "MIA": 0,
+  "DAL": 0,
+  "CLE": 0
+ },
+ "sb_apps_by_team": {
+  "NE": 10,
+  "KC": 5,
+  "SEA": 4,
+  "PHI": 4,
+  "SF": 3,
+  "PIT": 3,
+  "NYG": 3,
+  "LA": 3,
+  "BAL": 2,
+  "DEN": 2,
+  "CAR": 2,
+  "TB": 2,
+  "IND": 2,
+  "CIN": 1,
+  "GB": 1,
+  "CHI": 1,
+  "LV": 1,
+  "ATL": 1,
+  "ARI": 1,
+  "NO": 1,
+  "HOU": 0,
+  "LAC": 0,
+  "MIA": 0,
+  "BUF": 0,
+  "NYJ": 0,
+  "WAS": 0,
+  "JAX": 0,
+  "DAL": 0,
+  "MIN": 0,
+  "DET": 0,
+  "TEN": 0,
+  "CLE": 0
+ },
+ "zero_conf_teams": [
+  "CLE",
+  "DAL",
+  "HOU",
+  "MIA"
+ ],
+ "max_po_wins": 33,
+ "max_po_team": [
+  "NE"
+ ],
+ "last_sb_win": "1996-01-28",
+ "last_conf_title_game": "1996-01-14"
+}
